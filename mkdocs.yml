@@ -1,0 +1,138 @@
+# Set custom schema for this file
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+
+# Set site name and URL
+site_name: Ja Platform Documentation
+site_url: https://justadvancetechnology.github.io/platform-documentation/
+
+# Set repository URL and name which will be visible in the top right corner
+repo_url: https://github.com/justadvancetechnology/platform-documentation
+repo_name: platform-documentation
+
+# Enable editing the documentation in the GitHub repository
+edit_uri: edit/main/docs/
+
+watch:
+  # Watch for changes in the includes directory
+  - includes
+
+theme:
+  name: material
+
+  # Set icon for light and dark mode
+  icon:
+    edit: material/pencil
+    view: material/eye
+
+  palette: 
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/lightbulb-outline
+        name: Switch to dark mode
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/lightbulb
+        name: Switch to light mode
+
+  features:
+    # clicks on all internal links will be intercepted and dispatched via XHR
+    # without fully reloading the page. This is a performance optimization.
+    - navigation.instant
+    # When on slow connection, there will be a progress bar to indicate the
+    # page is loading
+    - navigation.instant.progress
+    # URL in the address bar is automatically updated with the active anchor
+    # as highlighted in the table of contents
+    - navigation.tracking
+    # top-level sections are rendered in a menu layer below the header for
+    # viewports above 1220px
+    - navigation.tabs
+    # navigation tabs will lock below the header and always remain visible
+    # when scrolling down
+    - navigation.tabs.sticky
+    # top-level sections are rendered as groups in the sidebar for
+    # viewports above 1220px
+    - navigation.sections
+    # the left sidebar will expand all collapsible subsections by default,
+    # so the user doesn't have to open subsections manuall
+    - navigation.expand
+    # A back-to-top button can be shown when the user, after scrolling down,
+    # starts to scroll up again.
+    - navigation.top
+
+    # Make Table Of Contents integrate with the left sidebar
+    - toc.integrate
+    # - toc.follow
+
+    # the search will display the likeliest completion for the last word which
+    # can be accepted with the Right key
+    - search.suggest
+    # Highlight the search term in the results
+    - search.highlight
+
+    # Show an edit button in the top right corner
+    - content.action.edit
+    # Show a view button in the top right corner
+    - content.action.view
+    # Show a copy button in the top right corner when hovering over code
+    - content.code.copy
+    # Show a link button in the top right corner when hovering over tabs
+    - content.tabs.link
+    # Show a tooltip when hovering over content
+    - content.tooltips
+
+plugins:
+  - search
+
+markdown_extensions:
+  # Add abbreviations highlighting
+  - abbr
+  # allows to add HTML attributes and CSS classes to almost every Markdown
+  # inline- and block-level element with a special syntax
+  - attr_list
+  # the ability to create tables in Markdown by using a simple syntax
+  - tables
+
+
+  # the ability to highlight code blocks with a special syntax
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+
+  # add support for syntax highlighting of inline code blocks
+  - pymdownx.inlinehilite
+
+  # adds the ability to embed content from arbitrary files into a document
+  # This is being used to embed the abbreviations.md file into every page
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+
+  # usage of Critic Markup to highlight added, deleted or updated sections
+  # in a document.  More info: https://github.com/CriticMarkup/CriticMarkup-toolkit
+  - pymdownx.critic
+
+  # The Caret, Mark and Tilde extensions add the ability to highlight text and
+  # define sub- and superscript using a simple syntax
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+
+  # adds a simple syntax to allow for the rendering of keyboard keys and combinations
+  - pymdownx.keys
+
+  # allows for arbitrary nesting of code and content blocks inside each other,
+  # including admonitions, tabs, lists and all other elements.
+  # Here it's being set to enable mermaid diagrams
+  # Info on how to use it:
+  # https://squidfunk.github.io/mkdocs-material/reference/diagrams/#usage
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

@@ -1,0 +1,8 @@
+.idea/
+.venv/
+
+# Built site
+/site/
+
+# Backup files created by drawio
+*.bkp
